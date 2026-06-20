@@ -29,9 +29,23 @@ clean-targets:         # directories to be removed by `dbt clean`
 # directory as views. These settings can be overridden in the individual model
 # files using the `{{ config(...) }}` macro.
 models:
-  weather_elt:
-    # Config indicated by + and applies to all files under models/example/
+  weather_elt: # Change this to match your actual dbt project name
+    
+    # 1. APPLY GLOBAL RULES TO STAGING VIEWS
     staging:
       +materialized: view
+      # Automatically grant access to standard Supabase API roles on creation
+      +post-hook: >
+        grant select on {{ this }} to anon;
+        grant select on {{ this }} to authenticated;
+        grant select on {{ this }} to service_role;
+
+    # 2. APPLY GLOBAL RULES TO MARTS / DATA WAREHOUSE TABLES
     marts:
       +materialized: table
+      # Automatically enforce RLS and assign read rights to the API roles
+      +post-hook: >
+        alter table {{ this }} enable row level security;
+        grant select on {{ this }} to anon;
+        grant select on {{ this }} to authenticated;
+        grant select on {{ this }} to service_role;

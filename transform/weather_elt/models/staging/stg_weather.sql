@@ -1,3 +1,8 @@
+{{ config(
+    materialized='view',
+    post_hook="ALTER VIEW {{ this }} SET (security_invoker = true);"
+) }}
+
 with source as (
     select * from {{source("public", "weather_readings")}}
 ),

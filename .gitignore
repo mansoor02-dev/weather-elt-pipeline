@@ -54,3 +54,6 @@ Thumbs.db
 # Project Specific
 *.generated
 weather_elt/logs/
+
+# CSV files
+*.csv
