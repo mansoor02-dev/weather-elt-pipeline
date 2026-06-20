@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_city_daily
+    description: "Daily aggregated weather stats per city"
+    columns:
+      - name: city_name
+        tests:
+          - not_null
+      - name: day
+        tests:
+          - not_null
+      - name: reading_count
+        description: "Number of readings that went into this day's aggregation"

@@ -1,0 +1,7 @@
+dbt-core
+dbt-postgres
+psycopg2
+psycopg2-binary
+python-dotenv
+requests
+sqlalchemy

@@ -1,0 +1,13 @@
+weather_elt:
+  outputs:
+    dev:
+      dbname: postgres
+      host: aws-1-ap-northeast-1.pooler.supabase.com
+      pass: Openweather.project
+      port: 5432
+      schema: public
+      threads: 1
+      type: postgres
+      user: postgres.ecjkxznjpfpsuqcarmsx
+      sslmode: require
+  target: dev

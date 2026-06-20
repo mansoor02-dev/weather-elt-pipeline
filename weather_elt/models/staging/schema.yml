@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_weather
+    description: "Cleaned and renamed weather readings from OpenWeatherMap API"
+    columns:
+      - name: id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+      - name: city_name
+        description: "Name of the city"
+        tests:
+          - not_null
+      - name: temp_c
+        description: "Temperature in Celsius"
+        tests:
+          - not_null
+      - name: ingested_at
+        description: "Timestamp when the row was ingested"
+        tests:
+          - not_null

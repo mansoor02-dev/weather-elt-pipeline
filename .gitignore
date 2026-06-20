@@ -1,0 +1,56 @@
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+wheels/
+
+# Virtual Environments
+.venv
+
+# Environment Variables
+.env
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+
+# Airflow
+airflow/logs/
+airflow/dags/__pycache__/
+airflow.db
+airflow-webserver.pid
+airflow/standalone_admin_user.json
+
+# dbt
+weather_elt/target/
+weather_elt/dbt_packages/
+dbt_packages/
+.dbt/
+target/
+
+# Database
+*.db
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Project Specific
+*.generated
+weather_elt/logs/

@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: public                          # your Postgres schema
+    database: postgres
+    tables:
+      - name: weather_readings
+      - name: raw_ingest

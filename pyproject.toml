@@ -1,0 +1,17 @@
+[project]
+name = "weather-elt-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dbt-core==1.11.8",
+    "dbt-postgres>=1.10.0",
+    "graphviz>=0.21",
+    "psycopg2>=2.9.12",
+    "psycopg2-binary>=2.9.12",
+    "python-dotenv>=1.2.2",
+    "requests>=2.34.2",
+    "sqlalchemy>=2.0.50",
+    "tenacity>=9.1.4",
+]
