@@ -11,7 +11,7 @@ from pathlib import Path
 
 # Use relative paths
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-DBT_PROJECT_DIR = PROJECT_ROOT / "weather_elt"
+DBT_PROJECT_DIR = PROJECT_ROOT / "transform/weather_elt"
 DBT_PROFILES_DIR = DBT_PROJECT_DIR
 
 sys.path.insert(0, str(PROJECT_ROOT / "app"))
@@ -151,16 +151,19 @@ def weather_pipeline():
                 logger.error(error_msg)
                 raise ValueError(error_msg)
             
-            return result
-
             logger.info(f"Data quality audit verified successfully. Rows recovered: {result}")
-            
+            return result
+  
         except Exception:
             # Fixed typo from .exeception -> .exception
             logger.exception("Database transport or assertion failure during data quality verification.")
             raise
             
+    @task()
+    def archive():
+        from archive import archive_to_s3
+        archive_to_s3()
     # DAG Pipeline Relationship Layout
-    ingest() >> run_dbt() >> data_quality_check()
-
+    ingest() >> run_dbt() >> data_quality_check() >> archive()
+    
 weather_pipeline()
